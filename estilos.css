@@ -246,21 +246,50 @@ section {
     background-color: #1a237e;
     color: white;
     text-align: center;
+    padding-bottom: 30px; /* Un poco menos de padding si hay muchos elementos */
 }
 
 .contact-info {
+    margin-top: 25px;
+    font-size: 20px; /* Reducimos un poco el tamaño para acomodar más elementos */
+    
+    /* ESTILOS CLAVE PARA ORGANIZAR TODO EN UNA FILA */
+    display: flex;
+    flex-wrap: wrap; /* Permite que los elementos pasen a otra línea en pantallas pequeñas */
+    justify-content: center; /* Centra horizontalmente todos los elementos */
+    gap: 20px 40px; /* Espacio vertical de 20px y horizontal de 40px */
+}
+
+.contact-item {
+    display: flex;
+    align-items: center; /* Alinea el ícono y el texto verticalmente */
+}
+
+.contact-item i {
     font-size: 24px;
-    margin-top: 20px;
+    margin-right: 8px; /* Espacio entre el ícono y el texto */
+    color: white; /* Color blanco para los íconos, aunque el texto lo herede */
 }
 
-.contact-info a {
-    color: #ff9800;
+.contact-item a {
+    color: #ff9800; /* Naranja para los enlaces */
     text-decoration: none;
-    margin-left: 10px;
+    font-weight: bold;
+    transition: color 0.3s;
 }
 
-.contact-info a:hover {
+.contact-item a:hover {
+    color: #ffb74d; /* Naranja más claro al pasar el ratón */
     text-decoration: underline;
+}
+
+/* Ajuste para móviles: hace el texto más pequeño si la pantalla es muy estrecha */
+@media (max-width: 600px) {
+    .contact-info {
+        font-size: 16px;
+        flex-direction: column; /* Apila los elementos en pantallas muy pequeñas */
+        gap: 10px;
+    }
 }
 
 /* --- FOOTER --- */
